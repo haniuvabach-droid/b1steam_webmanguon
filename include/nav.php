@@ -1,170 +1,315 @@
-<header class="header header-layout-1 show-slide">
-    <!-- <div class="rabbit-doll"></div> -->
-    <nav class="navbar navbar-top center">
-        <div class="container-fluid container-header">
-            <div class="navbar-header">
-                <div class="navbar-brand">
-                    <a class="navbar-logo">
-                        <img src="/<?=__IMG__?>/logo.png" alt="Logo">
-                    </a>
-                </div>
-                <button type="button" data-toggle-class="mobile-navbar-show" data-target="body" class="navbar-toggle">
-                    <i class="em12 css-icon i-menu">
-                        <i></i>
-                    </i>
-                </button>
-                <a class="main-search-btn navbar-toggle" href="javascript:;">
-                    <i class="ri-search-2-line"></i>
-                </a>
-            </div>
-            <div class="collapse navbar-collapse">
-                <ul class="nav navbar-nav"><?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/menu.php');?>
-                </ul>
-                <div class="navbar-form navbar-right hide show-nav-but" style="margin-right:-10px;">
-                    <a data-toggle-class="" data-target=".nav.navbar-nav" href="javascript:;" class="but">
-                        <i class="ri-menu-2-line"></i>
-                    </a>
-                </div>
-                <div class="navbar-form navbar-right navbar-but">
-                    <ul class="list-inline splitters relative">
-                        <li>
-                            <a class="main-search-btn btn nav-search-btn" href="javascript:;">
-                                <i class="ri-search-2-line"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="javascript:;" class="toggle-theme toggle-radius"><i
-                                    class="fa fa-toggle-theme"></i></a>
-                        </li>
-                        <?php if ($isLogin->TD($taikhoan,$user)) { ?>
-                        <li>
-                            <a href="javascript:;" class="btn">
-                                <i class="ri-user-3-line"></i>
-                            </a>
-                            <?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/box.php');?>
-                        </li>
-                        <?php } else {?>
-                        <li>
-                            <a href="javascript:;" class="btn signin-loader">
-                                <span class="newadd-btns hover-show but nowave jb-blue radius">
-                                    <i class="ri-user-3-line"></i> Đăng Nhập
-                                </span>
-                            </a>
-                            <?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/menu-login.php');?>
-                        </li>
-                        <?php }?>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </nav>
-</header>
-<div class="mobile-header">
-    <nav mini-touch="mobile-nav" touch-direction="left"
-        class="mobile-navbar visible-xs-block scroll-y mini-scrollbar left">
-        <a href="javascript:;" class="toggle-theme toggle-radius">
-            <i class="fa fa-toggle-theme"></i>
+<?php
+/**
+ * B1sTeam WebMaNguon V4 — Navigation Include
+ * Phát Triển Bởi: Nguyễn Hoàng Bách | 083.3399.553 | B1sTeam
+ */
+
+// Unread notifications count
+$notif_count = 0;
+if ($isLogin->TD($taikhoan, $user)) {
+    $ns = $thanhdieudb->prepare("SELECT COUNT(*) AS c FROM ws_notifications WHERE username=? AND is_read=0");
+    if ($ns) { $ns->bind_param('s', $taikhoan); $ns->execute(); $notif_count = (int)$ns->get_result()->fetch_assoc()['c']; }
+}
+?>
+
+<!-- ============================================================ -->
+<!-- MAIN NAVBAR V4                                               -->
+<!-- ============================================================ -->
+<header class="b1s-navbar" id="b1s-navbar" role="banner">
+  <!-- Brand -->
+  <a href="/" class="b1s-navbar-brand" aria-label="<?= THANHDIEU($TD->Setting('name-site')) ?> - Trang Chủ">
+    <img src="/<?= __IMG__ ?>/logo.png" alt="Logo <?= THANHDIEU($TD->Setting('name-site')) ?>" height="32" loading="eager">
+    <span class="b1s-version">V4</span>
+  </a>
+
+  <!-- Desktop Nav Links -->
+  <nav class="b1s-hide-md" aria-label="Menu chính">
+    <ul class="b1s-nav-links" id="nav-links">
+      <li>
+        <a href="/" class="<?= $current_url === '/' ? 'active' : '' ?>">
+          <i class="ri-home-4-line" aria-hidden="true"></i> Trang Chủ
         </a>
-        <ul class="mobile-menus theme-box"><?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/menu.php');?>
+      </li>
+      <li class="has-dropdown">
+        <a href="/kho-code/" class="<?= str_starts_with($current_url, '/kho-code') ? 'active' : '' ?>">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i> Kho Mã Nguồn
+          <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+        </a>
+        <ul class="b1s-dropdown">
+          <li><a href="/kho-code/mangon-website"><i class="ri-global-line" aria-hidden="true"></i> Mã Nguồn Website</a></li>
+          <li><a href="/kho-code/manguon-phan-mem"><i class="ri-tools-line" aria-hidden="true"></i> Mã Nguồn Phần Mềm</a></li>
+          <li><a href="/kho-code/manguon-khac"><i class="ri-stack-line" aria-hidden="true"></i> Mã Nguồn Khác</a></li>
         </ul>
-        <!-- <div class="posts-nav-box" data-title="Thư mục bài viết"></div> -->
-        <div class="sub-user-box">
-            <?php if ($isLogin->TD($taikhoan,$user)): ?>
-            <?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/box.php');?>
-            <?php else:?>
-            <?php include($_SERVER['DOCUMENT_ROOT'].'/layout/Client/user/menu-login.php');?>
-            <?php endif;?>
-        </div>
-        <div class="mobile-nav-widget"></div>
-    </nav>
-    <div class="fixed-body" data-toggle-class="mobile-navbar-show" data-target="body"></div>
-</div>
-<div mini-touch="nav_search" touch-direction="top"
-    class="main-search fixed-body main-bg box-body navbar-search nopw-sm">
-    <div class="container">
-        <div class="mb20">
-            <button class="close" data-target="navbar-search">
-                <svg class="ic-close" viewBox="0 0 1024 1024">
-                    <path
-                        d="M573.44 512.128l237.888 237.696a43.328 43.328 0 0 1 0 59.712 43.392 43.392 0 0 1-59.712 0L513.728 571.84 265.856 819.712a44.672 44.672 0 0 1-61.568 0 44.672 44.672 0 0 1 0-61.568L452.16 510.272 214.208 272.448a43.328 43.328 0 0 1 0-59.648 43.392 43.392 0 0 1 59.712 0l237.952 237.76 246.272-246.272a44.672 44.672 0 0 1 61.568 0 44.672 44.672 0 0 1 0 61.568L573.44 512.128z">
-                    </path>
-                </svg>
-            </button>
-        </div>
-        <div load-click="" no-scroll="true">
-            <div class="search-input">
-                <?php include($_SERVER['DOCUMENT_ROOT'].'/app/insert/search.php');?>
-                <div class="padding-10 relates relates-thumb">
-                    <p class="muted-color">Sản Phẩm Đề Xuất</p>
-                    <div class="swiper-container swiper-scroll">
-                        <div class="swiper-wrapper">
-                            <?php $oOo = $thanhdieudb->query("SELECT * FROM ws_products ORDER BY RAND()");
-                            if ($oOo->num_rows > 0) {
-                            while ($wus = $oOo->fetch_assoc()) {?>
-                            <div class="swiper-slide mr10" style="width:170px;">
-                                <a href="/view-code/<?=$wus['slug']?>">
-                                    <div class="graphic hover-zoom-img mb10 style-3"
-                                        style="padding-bottom:70%!important;">
-                                        <img class="fit-cover lazyload"
-                                            data-src="/<?=__IMG__?>/uploads/<?=$wus['hinhthunho']?>"
-                                            src="/<?=__IMG__?>/uploads/<?=$wus['hinhthunho']?>"
-                                            alt=" <?=THANHDIEU($wus['tieude'])?> - <?=$TD->Setting('name-site')?>">
-                                        <div class="abs-center left-bottom graphic-text text-ellipsis">
-                                            <?=THANHDIEU($wus['tieude'])?></div>
-                                        <div class="abs-center left-bottom graphic-text">
-                                            <div class="em09 opacity8"><?=THANHDIEU($wus['tieude'])?></div>
-                                            <div class="px12 opacity8 mt6">
-                                                <item class="time-ago" data-timeago="<?= $wus['ngaydang'] ?>"></item>
-                                                <item class="pull-right"><i class="ri-eye-line">
-                                                    </i><?=CountFormatter::WS($wus['luotxem'])?></item>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                            <?php
-                         }
-                        }
-                        ?>
-                        </div>
-                        <div class="swiper-button-prev"></div>
-                        <div class="swiper-button-next"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<?php if($TD->Setting('footer-lite') ==1) {?>
-<div class="footwaveline hide-sm">
-    <i style="background-image: url(https://i.imgur.com/QPRMXuf.png);display: inline-block;width: 100px;height: 100px;position: fixed;bottom: 0;z-index: 110;background-size: 100%;"></i>
-    <div class="footwavewave swal-bath" style="animation: 20s linear 0s normal none infinite waves-r2l;"></div>
-    <div id="shi" style="position: fixed;bottom: 0;margin-left: 200px;z-index: 99;">
-        <a href="#">
-            <h4 class="my-face" style="font-size:13px;margin:0 5px 2px 5px;color:#797979;margin-bottom: 10px;">
-                Dù nắng hay mưa, luôn có <?=$TD->Setting('name-site');?> đang chờ bạn</h4>
+      </li>
+      <li>
+        <a href="/bang-xep-hang/" class="<?= str_starts_with($current_url, '/bang-xep-hang') ? 'active' : '' ?>">
+          <i class="ri-trophy-line" aria-hidden="true"></i> BXH
+          <span class="nav-badge">HOT</span>
         </a>
+      </li>
+      <li>
+        <a href="/xo-so/" class="<?= str_starts_with($current_url, '/xo-so') ? 'active' : '' ?>">
+          <i class="ri-sparkling-line" aria-hidden="true"></i> Xổ Số
+          <span class="nav-badge">NEW</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Right Side -->
+  <div class="b1s-nav-right">
+    <!-- Search Button -->
+    <button class="b1s-btn b1s-btn-ghost b1s-btn-sm" id="open-search" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl+K)">
+      <i class="ri-search-2-line" aria-hidden="true"></i>
+      <kbd class="b1s-hide-md" style="font-size:0.65rem;opacity:0.5;padding:1px 4px;border:1px solid var(--b1s-border);border-radius:4px;font-family:inherit;">⌘K</kbd>
+    </button>
+
+    <!-- Theme Toggle -->
+    <button class="b1s-theme-toggle" id="b1s-theme-toggle" aria-label="Chuyển đổi giao diện" title="Đổi theme">
+      <i class="ri-sun-line" id="icon-light" aria-hidden="true" style="display:none"></i>
+      <i class="ri-moon-line" id="icon-dark" aria-hidden="true"></i>
+    </button>
+
+    <?php if ($isLogin->TD($taikhoan, $user)) : ?>
+    <!-- Notifications -->
+    <div class="b1s-user-dropdown b1s-notif-btn" style="position:relative;">
+      <button class="b1s-btn b1s-btn-ghost b1s-btn-sm" id="notif-btn" aria-label="Thông báo">
+        <i class="ri-notification-3-line" aria-hidden="true"></i>
+        <?php if ($notif_count > 0) : ?>
+        <span class="b1s-notif-dot" aria-label="<?= $notif_count ?> thông báo chưa đọc"></span>
+        <?php endif; ?>
+      </button>
+      <div class="b1s-user-menu" style="min-width:300px;" id="notif-panel">
+        <div class="b1s-user-menu-header">
+          <div class="b1s-user-menu-name">Thông Báo</div>
+          <?php if ($notif_count > 0) : ?>
+          <button class="b1s-btn b1s-btn-ghost b1s-btn-sm" id="mark-all-read" style="font-size:0.75rem;">Đọc tất cả</button>
+          <?php endif; ?>
+        </div>
+        <div id="notif-list" style="max-height:320px;overflow-y:auto;padding:0.5rem 0;">
+          <?php
+          $nl = $thanhdieudb->prepare(
+              "SELECT * FROM ws_notifications WHERE username=? ORDER BY created_at DESC LIMIT 10"
+          );
+          if ($nl) {
+              $nl->bind_param('s', $taikhoan);
+              $nl->execute();
+              $nl_res = $nl->get_result();
+              if ($nl_res->num_rows > 0) {
+                  while ($n = $nl_res->fetch_assoc()) { ?>
+                  <a class="b1s-user-menu-item <?= !$n['is_read'] ? 'notif-unread' : '' ?>"
+                     href="<?= THANHDIEU($n['link'] ?? '#') ?>"
+                     style="<?= !$n['is_read'] ? 'background:rgba(0,220,130,0.05);' : '' ?>">
+                    <i class="<?= THANHDIEU($n['icon'] ?? 'ri-bell-line') ?>" style="color:var(--b1s-accent);flex-shrink:0;" aria-hidden="true"></i>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:0.8rem;font-weight:600;color:var(--b1s-text);white-space:normal;"><?= THANHDIEU($n['title']) ?></div>
+                      <div style="font-size:0.75rem;color:var(--b1s-text-3);margin-top:1px;"><?= B1sFormat::timeAgo($n['created_at']) ?></div>
+                    </div>
+                    <?php if (!$n['is_read']) : ?><span style="width:7px;height:7px;background:var(--b1s-accent);border-radius:50%;flex-shrink:0;"></span><?php endif; ?>
+                  </a>
+                  <?php }
+              } else { ?>
+              <div style="text-align:center;padding:1.5rem;color:var(--b1s-text-3);font-size:0.875rem;">
+                <i class="ri-notification-off-line" style="font-size:1.5rem;display:block;margin-bottom:0.5rem;" aria-hidden="true"></i>
+                Chưa có thông báo
+              </div>
+              <?php }
+          } ?>
+        </div>
+        <div style="padding:0.5rem;border-top:1px solid var(--b1s-border);">
+          <a href="/user/notifications" class="b1s-btn b1s-btn-ghost b1s-btn-sm" style="width:100%;justify-content:center;">Xem tất cả</a>
+        </div>
+      </div>
     </div>
-    <div
-        style="width: 100%;height: 40px;position: fixed;bottom: 0;z-index: 97;box-shadow: 0 -2px 10px rgb(0 0 0 / 10%);background:#fff;">
-        <nav class="wz-color" style="float: right;margin-right: 50px;">
-            <div id="foot_remake" class="wz">
-                <ul>
-                    <li><a class="item-foot"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-lianjie"></use></svg><span id="wz"> Đặt ra mục tiêu cho mình và chinh phục chúng</span></a></li>
-                    <li><a class="item-foot"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-lianjie"></use></svg><span id="wz"> Đừng lo lắng vì những điều nhỏ nhặt.</span></a></li>
-                    <li><a class="item-foot"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-lianjie"></use></svg><span id="wz"> Ăn ngon, ngủ tốt, hít thở sâu, tận hưởng cuộc sống.</span></a></li>
-                   <li><a class="item-foot"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-lianjie"></use></svg><span id="wz"> Có công mài sắt có ngày nên kim.</span></a></li>
-                   <li><a class="item-foot"><svg class="icon" aria-hidden="true"><use xlink:href="#icon-lianjie"></use></svg><span id="wz"> Luôn luôn đi tìm lý do để mỉm cười.</span></a></li>
-                </ul>
-            </div>
-            <span class="wz-span">Châm Ngôn</span>
-            <a style="margin-left:20px;line-height: 45px;display: inline-block;width: 64px;"
-                href="javascript:(scrollTo());" id="percentage" data-toggle="tooltip" data-original-title="Trở lại đầu trang">
-                <svg class="icon" aria-hidden="true">
-                    <use xlink:href="#icon-dingwei"></use>
-                </svg> 0%
-            </a>
-        </nav>
+
+    <!-- User Menu -->
+    <div class="b1s-user-dropdown" id="user-dropdown">
+      <div class="b1s-user-trigger" tabindex="0" aria-expanded="false" aria-haspopup="true" role="button" id="user-trigger">
+        <img src="/<?= __IMG__ ?>/users/<?= THANHDIEU($user['avatar'] ?? 'avatar-default.jpg') ?>"
+             alt="<?= THANHDIEU($user['hovaten'] ?? '') ?>"
+             class="b1s-avatar b1s-avatar-sm b1s-avatar"
+             loading="lazy">
+        <span class="b1s-hide-md" style="font-size:0.8125rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <?= THANHDIEU($user['hovaten'] ?? $taikhoan) ?>
+        </span>
+        <i class="ri-arrow-down-s-line b1s-hide-md" style="font-size:0.875rem;color:var(--b1s-text-3);" aria-hidden="true"></i>
+      </div>
+      <div class="b1s-user-menu" id="user-menu" role="menu">
+        <div class="b1s-user-menu-header">
+          <div class="b1s-user-menu-name"><?= THANHDIEU($user['hovaten'] ?? '') ?></div>
+          <div class="b1s-user-menu-role">
+            <?= THANHDIEU($taikhoan) ?>
+            <?php if (isset($user['rank']) && $user['rank'] !== 'members') : ?>
+            &nbsp;<span class="b1s-badge b1s-badge-<?= $user['rank'] === 'admin' ? 'red' : ($user['rank'] === 'partner' ? 'yellow' : 'blue') ?>">
+              <?= UserVerify::TD($user['rank']) ?>
+            </span>
+            <?php endif; ?>
+          </div>
+          <div style="margin-top:6px;font-size:0.8rem;color:var(--b1s-accent);font-weight:600;">
+            <i class="ri-coin-line" aria-hidden="true"></i>
+            <?= B1sFormat::money((int)($user['sodu'] ?? 0)) ?>
+          </div>
+        </div>
+        <a class="b1s-user-menu-item" href="/user/" role="menuitem"><i class="ri-user-3-line" aria-hidden="true"></i> Trang Cá Nhân</a>
+        <a class="b1s-user-menu-item" href="/user/?tab=account" role="menuitem"><i class="ri-settings-3-line" aria-hidden="true"></i> Cài Đặt Tài Khoản</a>
+        <a class="b1s-user-menu-item" href="/user/?tab=balance" role="menuitem"><i class="ri-wallet-3-line" aria-hidden="true"></i> Nạp Tiền</a>
+        <a class="b1s-user-menu-item" href="/user/?tab=history" role="menuitem"><i class="ri-history-line" aria-hidden="true"></i> Lịch Sử Mua</a>
+        <?php if (UserSession::CheckAdmin($user)) : ?>
+        <div class="b1s-user-menu-sep"></div>
+        <a class="b1s-user-menu-item" href="/admin/" role="menuitem"><i class="ri-shield-keyhole-line" aria-hidden="true"></i> Quản Trị V4</a>
+        <?php endif; ?>
+        <div class="b1s-user-menu-sep"></div>
+        <button class="b1s-user-menu-item danger" id="b1s-logout" role="menuitem" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;">
+          <i class="ri-logout-circle-r-line" aria-hidden="true"></i> Đăng Xuất
+        </button>
+      </div>
     </div>
+
+    <?php else : ?>
+    <!-- Guest Buttons -->
+    <a href="/user-sign?tab=signin" class="b1s-btn b1s-btn-secondary b1s-btn-sm b1s-hide-md" id="btn-signin">
+      <i class="ri-user-3-line" aria-hidden="true"></i> Đăng Nhập
+    </a>
+    <a href="/user-sign?tab=signup" class="b1s-btn b1s-btn-primary b1s-btn-sm">
+      <i class="ri-user-add-line" aria-hidden="true"></i>
+      <span class="b1s-hide-md">Đăng Ký</span>
+    </a>
+    <?php endif; ?>
+
+    <!-- Mobile menu toggle -->
+    <button class="b1s-btn b1s-btn-ghost b1s-btn-sm b1s-visible-md" id="open-mobile-nav" aria-label="Menu">
+      <i class="ri-menu-3-line" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- MOBILE NAV DRAWER V4                                         -->
+<!-- ============================================================ -->
+<div class="b1s-mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu di động">
+  <div class="b1s-mobile-nav-overlay" id="mobile-nav-overlay"></div>
+  <nav class="b1s-mobile-nav-drawer">
+    <div class="b1s-mobile-nav-header">
+      <a href="/" class="b1s-navbar-brand" style="font-size:1rem;">
+        <img src="/<?= __IMG__ ?>/logo.png" alt="Logo" height="28" loading="lazy">
+        <span>B1sTeam <span class="b1s-version">V4</span></span>
+      </a>
+      <button class="b1s-btn b1s-btn-ghost b1s-btn-sm" id="close-mobile-nav" aria-label="Đóng menu">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <?php if ($isLogin->TD($taikhoan, $user)) : ?>
+    <!-- Mobile User Info -->
+    <div style="padding:1rem;border-bottom:1px solid var(--b1s-border);display:flex;align-items:center;gap:0.75rem;">
+      <img src="/<?= __IMG__ ?>/users/<?= THANHDIEU($user['avatar'] ?? 'avatar-default.jpg') ?>" alt="Avatar"
+           class="b1s-avatar b1s-avatar-md" loading="lazy">
+      <div>
+        <div style="font-weight:700;font-size:0.9375rem;"><?= THANHDIEU($user['hovaten'] ?? '') ?></div>
+        <div style="font-size:0.8rem;color:var(--b1s-accent);">
+          <i class="ri-coin-line" aria-hidden="true"></i> <?= B1sFormat::money((int)($user['sodu'] ?? 0)) ?>
+        </div>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="b1s-mobile-nav-links">
+      <a href="/" class="<?= $current_url === '/' ? 'active' : '' ?>">
+        <i class="ri-home-4-line" aria-hidden="true"></i> Trang Chủ
+      </a>
+      <a href="/kho-code/" class="<?= str_starts_with($current_url, '/kho-code') ? 'active' : '' ?>">
+        <i class="ri-code-s-slash-line" aria-hidden="true"></i> Kho Mã Nguồn
+      </a>
+      <a href="/kho-code/mangon-website" style="padding-left:2rem;font-size:0.875rem;">
+        <i class="ri-global-line" aria-hidden="true"></i> Website
+      </a>
+      <a href="/kho-code/manguon-phan-mem" style="padding-left:2rem;font-size:0.875rem;">
+        <i class="ri-tools-line" aria-hidden="true"></i> Phần Mềm
+      </a>
+      <a href="/kho-code/manguon-khac" style="padding-left:2rem;font-size:0.875rem;">
+        <i class="ri-stack-line" aria-hidden="true"></i> Khác
+      </a>
+      <a href="/bang-xep-hang/">
+        <i class="ri-trophy-line" aria-hidden="true"></i> Bảng Xếp Hạng
+        <span class="nav-badge" style="margin-left:auto;">HOT</span>
+      </a>
+      <a href="/xo-so/">
+        <i class="ri-sparkling-line" aria-hidden="true"></i> Xổ Số Vận May
+        <span class="nav-badge" style="margin-left:auto;">NEW</span>
+      </a>
+
+      <div style="height:1px;background:var(--b1s-border);margin:0.5rem 0;"></div>
+
+      <?php if ($isLogin->TD($taikhoan, $user)) : ?>
+      <a href="/user/"><i class="ri-user-3-line" aria-hidden="true"></i> Trang Cá Nhân</a>
+      <a href="/user/?tab=balance"><i class="ri-wallet-3-line" aria-hidden="true"></i> Nạp Tiền</a>
+      <?php if (UserSession::CheckAdmin($user)) : ?>
+      <a href="/admin/"><i class="ri-shield-keyhole-line" aria-hidden="true"></i> Quản Trị V4</a>
+      <?php endif; ?>
+      <button id="b1s-logout-mobile" style="display:flex;align-items:center;gap:0.625rem;padding:0.625rem 0.75rem;color:var(--b1s-red);font-size:0.9375rem;border-radius:var(--b1s-radius-sm);cursor:pointer;width:100%;text-align:left;background:none;border:none;font-family:inherit;">
+        <i class="ri-logout-circle-r-line" aria-hidden="true"></i> Đăng Xuất
+      </button>
+      <?php else : ?>
+      <a href="/user-sign?tab=signin" class="b1s-btn b1s-btn-secondary" style="justify-content:center;">
+        <i class="ri-user-3-line" aria-hidden="true"></i> Đăng Nhập
+      </a>
+      <a href="/user-sign?tab=signup" class="b1s-btn b1s-btn-primary" style="justify-content:center;">
+        <i class="ri-user-add-line" aria-hidden="true"></i> Đăng Ký Miễn Phí
+      </a>
+      <?php endif; ?>
+    </div>
+
+    <!-- PQC Badge in mobile nav -->
+    <div style="padding:1rem;border-top:1px solid var(--b1s-border);margin-top:auto;">
+      <span class="b1s-pqc-badge" style="font-size:0.65rem;">PQC ML-KEM + ML-DSA</span>
+      <div style="font-size:0.7rem;color:var(--b1s-text-muted);margin-top:0.375rem;"><?= B1S_AUTHOR ?></div>
+    </div>
+  </nav>
 </div>
-<?php }?>
+
+<!-- ============================================================ -->
+<!-- SEARCH OVERLAY V4                                            -->
+<!-- ============================================================ -->
+<div class="b1s-search-overlay" id="search-overlay" role="search" aria-label="Tìm kiếm toàn trang">
+  <div class="b1s-search-input-wrap">
+    <div style="position:relative;">
+      <i class="ri-search-2-line b1s-search-icon" aria-hidden="true"></i>
+      <input
+        type="search"
+        class="b1s-search-field"
+        id="search-field"
+        placeholder="Tìm kiếm mã nguồn..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Tìm kiếm"
+      >
+      <button style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--b1s-border);padding:3px 10px;border-radius:6px;color:var(--b1s-text-3);font-size:0.75rem;cursor:pointer;" id="close-search" aria-label="Đóng tìm kiếm">ESC</button>
+    </div>
+    <div style="margin-top:0.75rem;font-size:0.8rem;color:var(--b1s-text-3);">
+      Nhấn <kbd style="padding:2px 6px;background:var(--b1s-bg-2);border:1px solid var(--b1s-border);border-radius:4px;">Enter</kbd> để tìm &nbsp;|&nbsp;
+      <kbd style="padding:2px 6px;background:var(--b1s-bg-2);border:1px solid var(--b1s-border);border-radius:4px;">ESC</kbd> để đóng
+    </div>
+  </div>
+  <div class="b1s-search-results" id="search-results">
+    <!-- Dynamic results -->
+    <div style="padding:1rem 0;">
+      <div style="font-size:0.8rem;color:var(--b1s-text-3);margin-bottom:0.75rem;">Sản Phẩm Đề Xuất</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;" id="search-suggestions">
+        <?php
+        $suggested = $thanhdieudb->query(
+            "SELECT slug, tieude, phanloai FROM ws_products WHERE xetduyet=1 ORDER BY luotxem DESC LIMIT 6"
+        );
+        if ($suggested && $suggested->num_rows > 0) {
+            while ($s = $suggested->fetch_assoc()) { ?>
+            <a href="/view-code/<?= THANHDIEU($s['slug']) ?>" class="b1s-btn b1s-btn-secondary b1s-btn-sm" style="font-size:0.8rem;">
+              <?= THANHDIEU($s['tieude']) ?>
+            </a>
+            <?php }
+        } ?>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spacer for fixed navbar -->
+<div style="height:64px;" aria-hidden="true"></div>
