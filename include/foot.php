@@ -1,196 +1,227 @@
-<div class="no-event-img" style="position: relative;text-align: center;"><img src="/<?= __IMG__ ?>/main/footer-end.png"
-        data-src="/<?= __IMG__ ?>/main/footer-end.png" class="lazyload">
-    <!-- <p style="position: absolute;top: 30%;left: 50%;margin-left: -40px;font-size: 13px;">Bạn đã đến tận cùng thế giới </p> -->
-</div>
-<footer class="footer">
-    <div class="container-fluid container-footer">
-        <ul class="list-inline">
-            <li class="hidden-xs" style="max-width: 300px;">
-                <p>
-                    <a class="footer-logo" href="<?= $website_domain ?>">
-                        <img src="<?= $TD->Setting('logo') ?>" data-src="<?= $TD->Setting('logo')?>"
-                            alt="<?= $TD->Setting('name-site') ?>" class="lazyload" style="height:40px;">
-                    </a>
-                </p>
-                <div class="footer-muted em09"><?= $TD->Setting('description') ?></div>
-            </li>
-            <li style="max-width: 550px;">
-                <p class="fcode-links">
-                    <a href="#">Chính Sách - Bảo Mật</a>
-                    <a href="#">Điều Khoản</a>
-                    <a href="#">Về Chúng Tôi</a>
-                </p>
-                <div class="footer-muted em09"><?= $TD->Setting('footer') ?><br /><b class="c-yellow">Phát triển dựa
-                        trên nền tảng Zibi Theme</b>
-                </div>
-                <div class="github-badge">
-                    <span class="badge-subject">Ngày Hoạt Động</span>
-                    <a style="color:#fff" href="#" rel="external nofollow" target="_blank">
-                        <span class="badge-value" style="background-color:#ed1f1f">
-                            <span id="span_dt_dt" data-footer-time="<?=$TD->Setting('deploy-date')?>" style="color: #b5c4c3">Đang lấy thời gian</span>
-                        </span>
-                    </a>
-                </div>
-            </li>
-            <li class="hidden-xs">
-                <div class="footer-miniimg" data-toggle="tooltip" title="QR-Code">
-                    <p>
-                        <img class="lazyload" src="/<?= __IMG__ ?>/no-thumbnail.png"
-                            data-src="<?=$transfer->TD('qr-code',1) ?? '/'.__IMG__.'/no-thumbnail.png'?>" alt="Qr-code">
-                    </p>
-                    <span class="opacity8 em09">QR-<?=$transfer->TD('nganhang',1)?></span>
-                </div>
-                <div class="footer-miniimg text-nowrap" data-toggle="tooltip" title="QR-Code">
-                    <p>
-                        <img class="lazyload" src="/<?= __IMG__ ?>/no-thumbnail.png"
-                            data-src="<?=$transfer->TD('qr-code',2) ?? '/'.__IMG__.'/no-thumbnail.png'?>" alt="Qr-code">
-                    </p>
-                    <span class="opacity8 em09">QR-<?=$transfer->TD('nganhang',2)?></span>
-                </div>
-            </li>
+<?php
+/**
+ * B1sTeam WebMaNguon V4 — Footer Include
+ * Phát Triển Bởi: Nguyễn Hoàng Bách | 083.3399.553 | B1sTeam
+ */
+
+// Page timing
+$page_time_ms = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true))) * 1000, 2);
+?>
+
+<!-- ============================================================ -->
+<!-- FOOTER V4                                                     -->
+<!-- ============================================================ -->
+<footer class="b1s-footer" role="contentinfo">
+  <div class="b1s-footer-inner">
+    <div class="b1s-footer-grid">
+
+      <!-- Brand Column -->
+      <div class="b1s-footer-brand">
+        <a href="/" aria-label="<?= THANHDIEU($TD->Setting('name-site')) ?>">
+          <img src="/<?= __IMG__ ?>/logo.png" alt="Logo <?= THANHDIEU($TD->Setting('name-site')) ?>" height="36" loading="lazy">
+        </a>
+        <p class="b1s-footer-desc"><?= THANHDIEU($TD->Setting('description')) ?></p>
+        <div class="b1s-footer-socials">
+          <?php if ($TD->Setting('social-facebook')) : ?>
+          <a href="<?= THANHDIEU($TD->Setting('social-facebook')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="ri-facebook-fill" aria-hidden="true"></i>
+          </a>
+          <?php endif; ?>
+          <?php if ($TD->Setting('social-youtube')) : ?>
+          <a href="<?= THANHDIEU($TD->Setting('social-youtube')) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="ri-youtube-fill" aria-hidden="true"></i>
+          </a>
+          <?php endif; ?>
+          <?php if ($TD->Setting('social-tiktok')) : ?>
+          <a href="<?= THANHDIEU($TD->Setting('social-tiktok')) ?>" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="ri-tiktok-fill" aria-hidden="true"></i>
+          </a>
+          <?php endif; ?>
+          <?php if ($TD->Setting('social-github')) : ?>
+          <a href="<?= THANHDIEU($TD->Setting('social-github')) ?>" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="ri-github-fill" aria-hidden="true"></i>
+          </a>
+          <?php endif; ?>
+          <?php if ($TD->Setting('social-discord')) : ?>
+          <a href="<?= THANHDIEU($TD->Setting('social-discord')) ?>" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <i class="ri-discord-fill" aria-hidden="true"></i>
+          </a>
+          <?php endif; ?>
+        </div>
+        <!-- PQC Security badge -->
+        <div style="margin-top:1rem;">
+          <span class="b1s-pqc-badge">
+            <i class="ri-shield-keyhole-line" aria-hidden="true"></i>
+            PQC ML-KEM + ML-DSA Secured
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="b1s-footer-col">
+        <h4 class="b1s-footer-heading">Kho Mã Nguồn</h4>
+        <ul>
+          <li><a href="/kho-code/mangon-website"><i class="ri-global-line" aria-hidden="true"></i> Mã Nguồn Website</a></li>
+          <li><a href="/kho-code/manguon-phan-mem"><i class="ri-tools-line" aria-hidden="true"></i> Mã Nguồn Phần Mềm</a></li>
+          <li><a href="/kho-code/manguon-khac"><i class="ri-stack-line" aria-hidden="true"></i> Mã Nguồn Khác</a></li>
+          <li><a href="/bang-xep-hang/"><i class="ri-trophy-line" aria-hidden="true"></i> Bảng Xếp Hạng</a></li>
+          <li><a href="/xo-so/"><i class="ri-sparkling-line" aria-hidden="true"></i> Xổ Số Vận May</a></li>
         </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="b1s-footer-col">
+        <h4 class="b1s-footer-heading">Hỗ Trợ</h4>
+        <ul>
+          <li><a href="/chinh-sach-bao-mat"><i class="ri-shield-check-line" aria-hidden="true"></i> Chính Sách Bảo Mật</a></li>
+          <li><a href="/dieu-khoan-dich-vu"><i class="ri-file-text-line" aria-hidden="true"></i> Điều Khoản Dịch Vụ</a></li>
+          <li><a href="/ve-chung-toi"><i class="ri-information-line" aria-hidden="true"></i> Về Chúng Tôi</a></li>
+          <li><a href="/lien-he"><i class="ri-customer-service-2-line" aria-hidden="true"></i> Liên Hệ</a></li>
+          <li><a href="/user/?tab=balance"><i class="ri-wallet-3-line" aria-hidden="true"></i> Nạp Tiền</a></li>
+        </ul>
+      </div>
+
+      <!-- QR & Bank -->
+      <div class="b1s-footer-col">
+        <h4 class="b1s-footer-heading">Nạp Tiền QR</h4>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <?php
+          for ($qi = 1; $qi <= 2; $qi++) {
+              $qr_code = $transfer->TD('qr-code', $qi) ?? '';
+              $nganhang = $transfer->TD('nganhang', $qi) ?? "Ngân hàng $qi";
+              if ($qr_code) { ?>
+          <div class="b1s-footer-qr">
+            <img src="<?= THANHDIEU($qr_code) ?>" alt="QR <?= THANHDIEU($nganhang) ?>" loading="lazy">
+            <span><?= THANHDIEU($nganhang) ?></span>
+          </div>
+          <?php }
+          } ?>
+        </div>
+        <div style="margin-top:1rem;">
+          <div style="font-size:0.8rem;color:var(--b1s-text-3);">Hotline hỗ trợ:</div>
+          <a href="tel:0833399553" style="font-size:1rem;font-weight:700;color:var(--b1s-accent);">083.3399.553</a>
+        </div>
+      </div>
     </div>
-    <!-- <div class="footer-colors"></div> -->
+
+    <!-- Footer Bottom -->
+    <div class="b1s-footer-bottom">
+      <div class="b1s-footer-bottom-left">
+        <span>&copy; <?= date('Y') ?> <?= THANHDIEU($TD->Setting('name-site')) ?> — <?= THANHDIEU($TD->Setting('footer')) ?></span>
+      </div>
+      <div class="b1s-footer-bottom-center">
+        <span class="b1s-pqc-badge" style="font-size:0.65rem;">
+          <i class="ri-shield-keyhole-line" aria-hidden="true"></i>
+          <?= B1S_AUTHOR ?>
+        </span>
+      </div>
+      <div class="b1s-footer-bottom-right">
+        <span style="font-size:0.75rem;color:var(--b1s-text-muted);">
+          <i class="ri-timer-line" aria-hidden="true"></i>
+          V<?= B1S_V4 ?> · <?= $page_time_ms ?>ms
+        </span>
+      </div>
+    </div>
+  </div>
 </footer>
-<div class="float-right round position-bottom">
-    <a class="float-btn toggle-theme hover-show" data-toggle="tooltip" data-placement="left" title="Thay đổi giao diện"
-        href="javascript:;">
-        <i class="fa fa-toggle-theme"></i>
-    </a>
-    <span class="float-btn qrcode-btn hover-show">
-        <i class="fa fa-qrcode"></i>
-        <div class="hover-show-con dropdown-menu">
-            <div class="qrcode" data-size="80x80"></div>
-            <div class="mt6 px12 muted-color">Hãy sử dụng điện thoại để quét mã qr-code</div>
+
+<!-- ============================================================ -->
+<!-- SCROLL TO TOP BUTTON                                          -->
+<!-- ============================================================ -->
+<button class="b1s-scroll-top" id="b1s-scroll-top" aria-label="Về đầu trang" style="display:none;">
+  <i class="ri-arrow-up-line" aria-hidden="true"></i>
+</button>
+
+<!-- ============================================================ -->
+<!-- SESSION EXPIRED MODAL                                         -->
+<!-- ============================================================ -->
+<?php if ($isLogin->TD($taikhoan, $user)) : ?>
+<div class="b1s-modal-overlay" id="session-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+  <div class="b1s-modal" style="max-width:420px;">
+    <div class="b1s-modal-header">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div style="width:40px;height:40px;background:rgba(239,68,68,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <i class="ri-error-warning-line" style="color:var(--b1s-red);font-size:1.25rem;" aria-hidden="true"></i>
         </div>
-    </span>
-    <a class="crolltop float-btn ontop" data-toggle="tooltip" data-placement="left" title="Về đầu trang"
-        href="javascript:(scrollTo());">
-        <i class="fa fa-angle-up em12"></i>
-    </a>
-</div>
-<?php include_once($_SERVER['DOCUMENT_ROOT'].'/app/insert/modal.php');?>
-<?php if ($isLogin->TD($taikhoan,$user)) {?>
-<div class="modal fade" id="canhbao-phienhethan" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-mini" role="document">
-        <div class="modal-content">
-            <div class="modal-body">
-                <div style="padding: 1px;">
-                    <div class="modal-colorful-header colorful-bg jb-yellow">
-                        <button class="close" data-dismiss="modal">
-                            <svg class="ic-close" viewBox="0 0 1024 1024">
-                                <path
-                                    d="M573.44 512.128l237.888 237.696a43.328 43.328 0 0 1 0 59.712 43.392 43.392 0 0 1-59.712 0L513.728 571.84 265.856 819.712a44.672 44.672 0 0 1-61.568 0 44.672 44.672 0 0 1 0-61.568L452.16 510.272 214.208 272.448a43.328 43.328 0 0 1 0-59.648 43.392 43.392 0 0 1 59.712 0l237.952 237.76 246.272-246.272a44.672 44.672 0 0 1 61.568 0 44.672 44.672 0 0 1 0 61.568L573.44 512.128z">
-                                </path>
-                            </svg>
-                        </button>
-                        <div class="colorful-make"></div>
-                        <div class="text-center">
-                            <div class="em2x">
-                                <i class="ri-error-warning-line"></i>
-                            </div>
-                            <div class="mt10 em12 padding-w10">Phiên Đã Hết Hạn</div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="ml10">
-                            <h4>Xin chào! Tài khoản khách</h4>
-                            <p class="c-red">Phiên đăng nhập của bạn hiện đã hết hạn, vui lòng thực hiện việc đăng nhập
-                                lại!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-buts but-average">
-                <a type="button" data-dismiss="modal" class="but" href="javascript:;">Hủy Bỏ</a>
-                <a type="button" class="but c-red" id="Logout">Đăng xuất</a>
-            </div>
-        </div>
+        <h3 id="session-modal-title" style="margin:0;font-size:1rem;">Phiên Đã Hết Hạn</h3>
+      </div>
+      <button class="b1s-modal-close" id="session-modal-close" aria-label="Đóng">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
     </div>
+    <div class="b1s-modal-body">
+      <p style="color:var(--b1s-text-2);margin:0;">Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại để tiếp tục sử dụng.</p>
+    </div>
+    <div class="b1s-modal-footer">
+      <button class="b1s-btn b1s-btn-secondary" id="session-modal-close-btn">Ở Lại</button>
+      <button class="b1s-btn b1s-btn-danger" id="b1s-logout-session">
+        <i class="ri-logout-circle-r-line" aria-hidden="true"></i> Đăng Xuất
+      </button>
+    </div>
+  </div>
 </div>
-<?php }?>
-<div id="wusteam-modal"></div>
-<div id="key-geetest"><?=$TD->Setting('key-geetest')?></div>
-<script type="text/javascript">
-window._thanhdieu = {
-    views: '',
-    www: '',
-    uri: '/public/src/vtd',
-    ajax_user: '/ajax/users/global.users',
-    ajax_admin: '/ajax/admin/global.admin',
-    ver: '7.6',
-    imgbox: '1',
-    imgbox_type: 'group',
-    imgbox_thumbs: '1',
-    imgbox_zoom: '1',
-    imgbox_full: '1',
-    imgbox_play: '1',
-    imgbox_down: '',
-    sign_type: 'modal',
-    signin_url: 'user-sign?tab=signin',
-    signup_url: 'user-sign?tab=signup',
-    ajaxpager: '',
-    ajax_trigger: '<i class="fa fa-angle-right"></i>Tải Thêm',
-    ajax_nomore: 'Không còn nội dung nữa',
-    qj_loading: '',
-    highlight_kg: '1',
-    highlight_hh: '1',
-    highlight_btn: '1',
-    highlight_zt: 'enlighter',
-    highlight_white_zt: 'enlighter',
-    highlight_dark_zt: 'dracula',
-    upload_img_size: '3',
-    img_upload_multiple: '6',
-    upload_video_size: '30',
-    upload_file_size: '30',
-    upload_ext: 'jpg|jpeg|jpe|gif|png|bmp|tiff|tif|webp|avif|ico|heic|asf|asx|wmv|wmx|wm|avi|divx|flv|mov|qt|mpeg|mpg|mpe|mp4|m4v|ogv|webm|mkv|3gp|3gpp|3g2|3gp2|txt|asc|c|cc|h|srt|csv|tsv|ics|rtx|css|vtt|dfxp|mp3|m4a|m4b|aac|ra|ram|wav|ogg|oga|flac|mid|midi|wma|wax|mka|rtf|pdf|class|tar|zip|gz|gzip|rar|7z|psd|xcf|doc|pot|pps|ppt|wri|xla|xls|xlt|xlw|mdb|mpp|docx|docm|dotx|dotm|xlsx|xlsm|xlsb|xltx|xltm|xlam|pptx|pptm|ppsx|ppsm|potx|potm|ppam|sldx|sldm|onetoc|onetoc2|onetmp|onepkg|oxps|xps|odt|odp|ods|odg|odc|odb|odf|wpd|key|numbers|pages',
-    is_split_upload: '1',
-    split_minimum_size: '20',
-    comment_upload_img: ''
-}
-</script>
-<script src="/<?= __LIBRARY__ ?>/jquery.min.js"></script>
-<script src="/<?= __LIBRARY__ ?>/bootstrap.min.js" id="bootstrap-js"></script>
-<script src="/<?= __LIBRARY__ ?>/fancybox/fancybox.umd.js"></script>
-<script src="/<?= __LIBRARY__ ?>/swiper@11.1.1/swiper-bundle.min.js"></script>
-<script src="/<?= __JS__ ?>/gt4.js"></script>
-<script src="/<?= __JS__ ?>/main.min.js?v=<?=$TD->Setting('cache')?>"></script>
-<script src="/<?= __JS__ ?>/handle.min.js?v=<?=$TD->Setting('cache')?>>"></script>
-<script src="/<?= __JS__ ?>/service/callback.js?v=<?=$TD->Setting('cache')?>"></script>
-<script src="/<?= __JS__ ?>/comment.min.js?v=<?=$TD->Setting('cache')?>"></script>
-<script src="/<?= __JS__ ?>/mini-upload.min.js?v=<?=$TD->Setting('cache')?>"></script>
-<script src="https://at.alicdn.com/t/font_2827587_k24if0ucns.js"></script>
-<!-- <script src="/<?= __JS__ ?>/curzr-arrow-pointer.min.js?v=<?=$TD->Setting('cache')?>"></script> -->
-<!-- <script src="/<?= __JS__ ?>/ws_gpt.js?v=<?=$TD->Setting('cache')?>"></script> -->
-<?php if(strpos($current_url,'xo-so/')!==false){?>
-<script src="/<?=__JS__?>/pule/new-index.js"></script>
-<script src="/<?=__JS__?>/pule/htpublic.js"></script>
-<?php } else { ?>
-<?php if ($TD->Setting('loader')==1) {?><script src="/<?= __JS__ ?>/loader.js?v=<?=$TD->Setting('cache')?>"></script>
-<?php }?> <?php } ?>
+<?php endif; ?>
+
+<!-- ============================================================ -->
+<!-- MODAL CONTAINER                                               -->
+<!-- ============================================================ -->
+<div id="b1s-modal-root"></div>
+
+<!-- ============================================================ -->
+<!-- INCLUDE MODALS                                                -->
+<!-- ============================================================ -->
+<?php
+$modal_file = $_SERVER['DOCUMENT_ROOT'] . '/app/insert/modal.php';
+if (file_exists($modal_file)) include_once($modal_file);
+?>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT V4                                                 -->
+<!-- ============================================================ -->
+<!-- Swiper -->
+<script src="/<?= __LIBRARY__ ?>/swiper@11.1.1/swiper-bundle.min.js" defer></script>
+<!-- Fancybox / Lightbox -->
+<script src="/<?= __LIBRARY__ ?>/fancybox/fancybox.umd.js" defer></script>
+
+<!-- B1sTeam V4 Core JS -->
+<script src="/<?= __JS__ ?>/v4.js?v=<?= B1S_V4 ?>"></script>
+
+<!-- Page-specific JS -->
+<?php if (strpos($current_url, 'xo-so/') !== false) : ?>
+<script src="/<?= __JS__ ?>/pule/new-index.js?v=<?= $TD->Setting('cache') ?>" defer></script>
+<script src="/<?= __JS__ ?>/pule/htpublic.js?v=<?= $TD->Setting('cache') ?>" defer></script>
+<?php else : ?>
+<?php if ((int)$TD->Setting('loader') === 1) : ?>
+<script src="/<?= __JS__ ?>/loader.js?v=<?= $TD->Setting('cache') ?>" defer></script>
+<?php endif; ?>
+<?php endif; ?>
+
+<!-- Swiper init for homepage banner -->
 <script>
-let WusTeamGPT_postSelector = '.article-content';
-let WusTeamGPT_key = 'b3b4074fcf4303136657';
-var swiper = new Swiper('.swiper-container', {
-    direction: 'horizontal',
-    loop: false,
-    slidesPerView: 'auto',
-    spaceBetween: 0,
-    centeredSlides: false,
-    autoplay: {
-        delay: 15000,
-        disableOnInteraction: false,
-    },
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-    },
-    pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-    },
-})
+document.addEventListener('DOMContentLoaded', function() {
+  if (document.querySelector('.b1s-banner-swiper')) {
+    new Swiper('.b1s-banner-swiper', {
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+    });
+  }
+});
+</script>
+
+<!-- PQC page timing report -->
+<script>
+(function() {
+  var loadTime = performance.now();
+  var serverMs = <?= $page_time_ms ?>;
+  if (window.__B1S__) {
+    window.__B1S__.load_ms  = Math.round(loadTime);
+    window.__B1S__.server_ms = serverMs;
+  }
+})();
 </script>
 </body>
-
 </html>
